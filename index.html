@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lister des Artistes</title>
+</head>
+<body>
+    <h1>Groupie Tracker</h1>
+    <ul>
+    {{range .}}
+        <li>
+            <h2>{{.Name}}</h2>
+            <img src="{{.Image}}" alt="{{.Name}}"/>
+            <p>ID : {{.Id}}</p>
+            <p>Année de début : {{.Started}}</p>
+            <p>Premier album : {{.FirstAlbum}}</p>
+            <p>Membres : {{range .Members}}{{.}}, {{end}}</p>
+        </li>
+    {{end}}
+    </ul>     
+</body>
+</html>

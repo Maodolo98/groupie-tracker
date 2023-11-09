@@ -7,6 +7,15 @@ import (
 	"net/http"
 )
 
+type Artist struct {
+	Id         int      `json:"id"`
+	Name       string   `json:"name"`
+	Image      string   `json:"image"`
+	Started    int      `json:"creationDate"`
+	FirstAlbum string   `json:"firstAlbum"`
+	Members    []string `json:"members"`
+}
+
 func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 	// Endpoint pour obtenir les artistes depuis l'API
 	artistsURL := "https://groupietrackers.herokuapp.com/api/artists"
@@ -23,29 +32,7 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Utilisez un modèle HTML pour afficher les données des artistes
-	tmpl, err := template.New("artistTemplate").Parse(`
-		<!DOCTYPE html>
-		<html>
-		<head>
-			<title>Liste des Artistes</title>
-		</head>
-		<body>
-			<h1>Liste des Artistes</h1>
-			<ul>
-			{{range .}}
-				<li>
-					<h2>{{.Name}}</h2>
-					<img src="{{.Image}}" alt="{{.Name}}"/>
-					<p>ID : {{.Id}}</p>
-					<p>Année de début : {{.Started}}</p>
-					<p>Premier album : {{.FirstAlbum}}</p>
-					<p>Membres : {{range .Members}}{{.}}, {{end}}</p>
-				</li>
-			{{end}}
-			</ul>
-		</body>
-		</html>
-	`)
+	tmpl, err := template.ParseFiles("./index.html")
 
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
