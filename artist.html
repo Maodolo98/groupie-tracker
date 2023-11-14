@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Infos Artiste</title>
+        <meta charset="UTF-8"><link rel="stylesheet" href="/static/style2.css">
+    </head>
+    <body>
+        <div class="block-infos">
+
+            
+            
+        </div>
+        <div class="details">
+
+            <div class="nom">
+                <img src="{{.infos.Image}}">
+                <br><br>
+                {{.infos.Name}}
+
+            </div>
+            <div class="header-contain">
+                <br>
+                Date : {{.infos.CreationDate}}
+                <br>
+                {{range .infos.Members}}
+                <br>
+                {{.}}
+                {{end}}
+            </div>
+            <br>
+                
+        </div>
+        <div class="blok-activites">
+
+        </div>
+        <div class="location-container">
+
+            {{range .Locations.Locations}}
+            {{.}}<br>
+            {{end}}
+        </div>
+        <div class="date-container">
+            {{range .Concert.Dates}}
+            {{.}}<br>
+            {{end}}
+        </div>
+        
+    </body>
+</html>

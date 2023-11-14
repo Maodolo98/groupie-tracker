@@ -10,9 +10,12 @@
     <ul>
     {{range .}}
         <li>
+            <a href="{{.Name}}?id={{.Id}}"><img src="{{.Image}}"></a>
             <h2>{{.Name}}</h2>
+            <br><br>
+           <!--  <h2>{{.Name}}</h2>
             <img src="{{.Image}}" alt="{{.Name}}"/>
-            <p>ID : {{.Id}}</p>
+            <p>ID : {{.Id}}</p> -->
            <!--  <p>Année de début : {{.Started}}</p>
             <p>Premier album : {{.FirstAlbum}}</p>
             <p>Membres : {{range .Members}}{{.}}, {{end}}</p> -->
