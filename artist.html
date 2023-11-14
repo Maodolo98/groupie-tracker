@@ -3,25 +3,28 @@
 <html>
     <head>
         <title>Infos Artiste</title>
-        <meta charset="UTF-8"><link rel="stylesheet" href="/static/style2.css">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="/static/style2.css">
     </head>
     <body>
         <div class="block-infos">
-
-            
-            
+            {{range .Activities.Activities}}
+            <div class="activite">
+                <img src="{{.Image}}">
+                <br><br>
+                {{.Name}}
+            </div>
+            {{end}}
         </div>
         <div class="details">
-
             <div class="nom">
                 <img src="{{.infos.Image}}">
                 <br><br>
                 {{.infos.Name}}
-
             </div>
             <div class="header-contain">
                 <br>
-                Date : {{.infos.CreationDate}}
+                Date : {{.infos.Started}}
                 <br>
                 {{range .infos.Members}}
                 <br>
@@ -36,12 +39,12 @@
         </div>
         <div class="location-container">
 
-            {{range .Locations.Locations}}
+            {{range .Locations.Loc}}
             {{.}}<br>
             {{end}}
         </div>
         <div class="date-container">
-            {{range .Concert.Dates}}
+            {{range .Concert.Dat}}
             {{.}}<br>
             {{end}}
         </div>
