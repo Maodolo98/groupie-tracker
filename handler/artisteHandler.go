@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	g "gp/getters"
 	"html/template"
 	"net/http"
 	"strconv"
@@ -10,9 +11,9 @@ import (
 func ArtisteHandler(w http.ResponseWriter, r *http.Request) {
 	id := r.URL.Query().Get("id")
 	fmt.Println(id)
-	location := GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + id)
-	concert := GetDate("https://groupietrackers.herokuapp.com/api/dates/" + id)
-
+	location := g.GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + id)
+	concert := g.GetDate("https://groupietrackers.herokuapp.com/api/dates/" + id)
+	relation := g.GetRelation("https://groupietrackers.herokuapp.com/api/relation/" + id)
 	/* fmt.Println("xxxx")
 	fmt.Println(id) */
 	/* 	data := struct {
@@ -26,15 +27,14 @@ func ArtisteHandler(w http.ResponseWriter, r *http.Request) {
 	   		Dates:     concert,
 	   		/* Relations: relations, */
 	Id, _ := strconv.Atoi(id)
-	var objetMap map[string][]Artist
 	detail := map[string]interface{}{
-		"Artits":    objetMap["Artistes"][Id-1],
+		"infos":     objetMap["Artistes"][Id-1],
 		"Locations": location,
-		"Concert":   concert,
+		"Concerts":  concert,
+		"Relations": relation,
 	}
 
-	//fmt.Println(detail)
-	tmpl, err := template.ParseFiles("./artist.html")
+	tmpl, err := template.ParseFiles("./templeteHtml/artist.html")
 
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)

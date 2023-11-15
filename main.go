@@ -2,16 +2,18 @@ package main
 
 import (
 	"fmt"
+	g "gp/getters"
+	h "gp/handler"
 	"net/http"
 )
 
 func main() {
 
 	// Configuration du serveur HTTP
-	http.HandleFunc("/", HomePageHandler)
-	artists := GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
+	http.HandleFunc("/", h.HomePageHandler)
+	artists := g.GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
 	for _, artiste := range artists {
-		http.HandleFunc("/"+artiste.Name, ArtisteHandler)
+		http.HandleFunc("/"+artiste.Name, h.ArtisteHandler)
 	}
 	// Démarrer le serveur sur le port 8080
 	fmt.Println("Serveur en cours d'exécution sur le port 8080...")

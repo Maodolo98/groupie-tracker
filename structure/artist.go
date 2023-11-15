@@ -1,0 +1,28 @@
+package structure
+
+type Artist struct {
+	Id           int      `json:"id"`
+	Name         string   `json:"name"`
+	Image        string   `json:"image"`
+	CreationDate int      `json:"creationDate"`
+	FirstAlbum   string   `json:"firstAlbum"`
+	Members      []string `json:"members"`
+}
+
+type Location struct {
+	// Définissez les champs de la structure Location
+	Id        int      `json:"id"`
+	Locations []string `json:"locations"`
+}
+
+type Date struct {
+	// Définissez les champs de la structure Date
+	Id    int      `json:"id"`
+	Dates []string `json:"dates"`
+}
+
+type Relation struct {
+	// Définissez les champs de la structure Relation
+	Id             int                 `json:"id"`
+	DatesLocations map[string][]string `json:"datesLocations"`
+}

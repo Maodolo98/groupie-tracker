@@ -1,3 +1,3 @@
-module v2
+module gp
 
 go 1.19

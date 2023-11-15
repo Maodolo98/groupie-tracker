@@ -1,6 +1,7 @@
 package main
 
 import (
+	t "gp/getters"
 	"html/template"
 	"net/http"
 )
@@ -32,19 +33,23 @@ type Relation struct {
 	DatesLocations map[string][]string `json:"datesLocations"`
 }
 
+var objetMap map[string][]Artist
+
 func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 	// Endpoint pour obtenir les artistes depuis l'API
-	artists := GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
+	artists := t.GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
 	// Utilisez un modèle HTML pour afficher les données des artistes
-	tmpl, err := template.ParseFiles("./index.html")
+	tmpl, err := template.ParseFiles("./templeteHtml/index.html")
 
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-
+	objetMap = map[string][]Artist{
+		"Artistes": artists,
+	}
 	// Affichez les données des artistes dans la réponse HTML
-	if err := tmpl.Execute(w, artists); err != nil {
+	if err := tmpl.Execute(w, objetMap); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
