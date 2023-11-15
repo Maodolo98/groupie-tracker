@@ -12,17 +12,29 @@ func ArtisteHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Println(id)
 	location := GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + id)
 	concert := GetDate("https://groupietrackers.herokuapp.com/api/dates/" + id)
-	artists := GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
-	Id, _ := strconv.Atoi(id)
+
 	/* fmt.Println("xxxx")
 	fmt.Println(id) */
+	/* 	data := struct {
+	   		Artists   []Artist
+	   		Locations Location
+	   		Dates     Date
+	   		Relations []Relation
+	   	}{
+	   		Artists:   artists,
+	   		Locations: location,
+	   		Dates:     concert,
+	   		/* Relations: relations, */
+	Id, _ := strconv.Atoi(id)
+	var objetMap map[string][]Artist
 	detail := map[string]interface{}{
-		"infos":     artists[Id-1],
+		"Artits":    objetMap["Artistes"][Id-1],
 		"Locations": location,
 		"Concert":   concert,
 	}
+
 	//fmt.Println(detail)
-	tmpl, err := template.ParseFiles("./index.html")
+	tmpl, err := template.ParseFiles("./artist.html")
 
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)

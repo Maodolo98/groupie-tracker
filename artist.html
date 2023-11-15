@@ -3,51 +3,49 @@
 <html>
     <head>
         <title>Infos Artiste</title>
-        <meta charset="UTF-8">
-        <link rel="stylesheet" href="/static/style2.css">
+        <meta charset="UTF-8"><link rel="stylesheet" href="/static/style2.css">
     </head>
     <body>
-        <div class="block-infos">
-            {{range .Activities.Activities}}
-            <div class="activite">
-                <img src="{{.Image}}">
-                <br><br>
+        <header><h1>Groupiee Tracker</h1></header>
+        <div class="container-all">
+            <div class="name-container">
+               <h2>{{range .Artists}}
                 {{.Name}}
-            </div>
-            {{end}}
-        </div>
-        <div class="details">
-            <div class="nom">
-                <img src="{{.infos.Image}}">
-                <br><br>
-                {{.infos.Name}}
-            </div>
-            <div class="header-contain">
-                <br>
-                Date : {{.infos.Started}}
-                <br>
-                {{range .infos.Members}}
-                <br>
-                {{.}}
                 {{end}}
+               </h2> 
+                <br><br>
+               <!--  Membres du groupe: <br>
+                {{range .artists.Members}}
+                {{.}}
+                {{end}} -->
             </div>
-            <br>
+        <div></div>    
+           <!--  <div class="block-infos">
                 
+                <img src="{{.infos.Image}}">
+                <h4>Creation date:</h4> {{.artists.CreationDate}}
+                <br>
+                <h4>First Album :</h4> {{.artis.FirstAlbum}}
+                
+                
+            </div> -->
+<!--             <div class="container-2">
+                <h2>Concerts:</h2>
+                <ul>
+                    {{range $lieu, $dates := .Relation.DatesLocations}}
+                    <li><h3>{{$lieu}}:</h3>
+                        <ul>
+                            {{range $dates}}
+                            <li>le {{.}}
+                                {{end}}
+                            </li>
+                        </ul>
+                    </li>
+                    {{end}}
+                </ul> 
+                
+            </div> -->
+            
         </div>
-        <div class="blok-activites">
-
-        </div>
-        <div class="location-container">
-
-            {{range .Locations.Loc}}
-            {{.}}<br>
-            {{end}}
-        </div>
-        <div class="date-container">
-            {{range .Concert.Dat}}
-            {{.}}<br>
-            {{end}}
-        </div>
-        
     </body>
 </html>
