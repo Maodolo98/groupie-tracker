@@ -8,7 +8,9 @@ import (
 )
 
 func main() {
-
+	// Créez un gestionnaire de fichiers statiques pour le répertoire "static".
+	staticHandler := http.FileServer(http.Dir("static"))
+	http.Handle("/static/", http.StripPrefix("/static/", staticHandler))
 	// Configuration du serveur HTTP
 	http.HandleFunc("/", h.HomePageHandler)
 	artists, err := g.GetArtiste("https://groupietrackers.herokuapp.com/api/artists")

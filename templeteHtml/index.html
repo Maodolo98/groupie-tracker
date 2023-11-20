@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>lister des Artistes</title>
+    <link href="/static/stylesheet.css" rel="stylesheet"/>
 </head>
 <body>
     <h1>Groupie Tracker</h1>
     <ul>
     {{range .Artistes}}
-            <a href="{{.Name}}?id={{.Id}}"><img src="{{.Image}}"></a>
+            <a href="{{.Name}}"><img src="{{.Image}}"></a>
             <h2>{{.Name}}</h2>
             <br><br>
     {{end}}
