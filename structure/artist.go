@@ -1,5 +1,11 @@
 package structure
 
+type Data struct {
+	Output    string
+	ErrorNum  int
+	ErrorText string
+}
+
 type Artist struct {
 	Id           int      `json:"id"`
 	Name         string   `json:"name"`

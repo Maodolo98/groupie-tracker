@@ -11,7 +11,10 @@ func main() {
 
 	// Configuration du serveur HTTP
 	http.HandleFunc("/", h.HomePageHandler)
-	artists := g.GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
+	artists, err := g.GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
+	if err != nil {
+		return
+	}
 	for _, artiste := range artists {
 		http.HandleFunc("/"+artiste.Name, h.ArtisteHandler)
 	}
@@ -21,4 +24,3 @@ func main() {
 
 	http.ListenAndServe(":8080", nil)
 }
-
