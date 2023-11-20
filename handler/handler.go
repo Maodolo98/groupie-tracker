@@ -1,39 +1,13 @@
-package main
+package handler
 
 import (
 	t "gp/getters"
 	"html/template"
 	"net/http"
+	m "gp/structure"
 )
 
-type Artist struct {
-	Id           int      `json:"id"`
-	Name         string   `json:"name"`
-	Image        string   `json:"image"`
-	CreationDate int      `json:"creationDate"`
-	FirstAlbum   string   `json:"firstAlbum"`
-	Members      []string `json:"members"`
-}
-
-type Location struct {
-	// Définissez les champs de la structure Location
-	Id        int      `json:"id"`
-	Locations []string `json:"locations"`
-}
-
-type Date struct {
-	// Définissez les champs de la structure Date
-	Id    int      `json:"id"`
-	Dates []string `json:"dates"`
-}
-
-type Relation struct {
-	// Définissez les champs de la structure Relation
-	Id             int                 `json:"id"`
-	DatesLocations map[string][]string `json:"datesLocations"`
-}
-
-var objetMap map[string][]Artist
+var objetMap map[string][]m.Artist
 
 func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 	// Endpoint pour obtenir les artistes depuis l'API
@@ -45,7 +19,7 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	objetMap = map[string][]Artist{
+	objetMap = map[string][]m.Artist{
 		"Artistes": artists,
 	}
 	// Affichez les données des artistes dans la réponse HTML

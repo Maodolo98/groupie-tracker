@@ -1,4 +1,4 @@
-package main
+package getters
 
 import (
 	"fmt"
@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-func fetchData(url string) ([]byte, error) {
+func FetchData(url string) ([]byte, error) {
 	resp, err := http.Get(url)
 	if err != nil {
 		return nil, err
@@ -21,6 +21,7 @@ func fetchData(url string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	fmt.Println("mao")
 
 	return data, nil
 }

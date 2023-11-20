@@ -28,7 +28,7 @@
             <div class="container-2">
                 <h2>Concerts:</h2>
                 <ul>
-                    {{range $lieu, $dates := .Relation.DatesLocations}}
+                    {{range $lieu, $dates := .Relations.DatesLocations}}
                     <li><h3>{{$lieu}}:</h3>
                         <ul>
                             {{range $dates}}

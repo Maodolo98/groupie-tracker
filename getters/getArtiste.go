@@ -3,14 +3,14 @@ package getters
 import (
 	"encoding/json"
 	"fmt"
-	m "gp/handler"
+	m "gp/structure"
 	"os"
 )
 
 func GetArtiste(artistsURL string) []m.Artist {
-	artistsData, err := fetchData(artistsURL)
+	artistsData, err := FetchData(artistsURL)
 	if err != nil {
-		fmt.Println("Erreur lors de la récupération des artistes :", err)
+		fmt.Println("Erreur lors de la récupérationssssss des artistes :", err)
 		os.Exit(0)
 	}
 
