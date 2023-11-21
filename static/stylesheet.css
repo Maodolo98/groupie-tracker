@@ -1,19 +1,21 @@
+/* c'est le margin et le pandding */
 *{
     margin: 0;
     padding: 0;
    /*  font-family: 'Times New Roman', Times, serif; */
 }
 body{
-    display: grid;
-    /* grid-template-columns: 30% 30% 40%; */
-    /* display:flex; */
-    /* flex-direction: column; */
-    /* grid-gap: 20px; */
+    display: grid; 
+    justify-content: center; 
+    background-color: #032030;
+    color: #F0F3FA;;
+    margin-top: 10%;
    justify-items: center;
     
     
 }
 .block-infos{
+    margin-right: 20px;
     display: grid;
     left: 0;
     place-items: center;
@@ -21,7 +23,7 @@ body{
 }
 .container-all{
     display: flex;
-    /* grid-template-columns: 40% 20% 40%; */
+    margin-top: 5%;
     flex-wrap: wrap;
     gap: 20px;
     
@@ -30,11 +32,6 @@ body{
    justify-content: center;
     text-align: center ;
 }
-/* .container-2{
-    margin-right: auto;
-    text-align: center;
-    text-decoration: none;
-} */
 .resume-all{
 display: flex;
 flex-wrap: wrap;
@@ -61,6 +58,9 @@ gap: 100px;
     }
 }
 @media screen  and (max-width:440px) {
+    body{
+        margin: 0;
+    }
     .container-all{
         display: bloc;
        justify-content: center;

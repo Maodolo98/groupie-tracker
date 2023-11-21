@@ -1,19 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>lister des Artistes</title>
-    <link href="/static/stylesheet.css" rel="stylesheet"/>
+    <link rel="icon" href="/static/imgs/icone.png" type="image/x-icon">
+    <title>GROUPIE TRACKER</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>Groupie Tracker</h1>
-    <ul>
-    {{range .Artistes}}
-            <a href="{{.Name}}"><img src="{{.Image}}"></a>
-            <h2>{{.Name}}</h2>
-            <br><br>
-    {{end}}
-    </ul>     
+    <div class="titre">
+        <h1>GROUPIE-TRACKER </h1>
+        <br><br>
+    </div>
+    <div class="infos">
+        {{range .Artistes}}
+        <table>
+            <tr>
+                <th>
+                    <a href="{{.Name}}"><img src="{{.Image}}"></a>
+                    <h2>Name: {{.Name}}</h2>
+                    <h2>Creation Date: {{.CreationDate}}</h2>
+                    <h2>First Album: {{.FirstAlbum}}</h2>
+                    <br><br>
+                </th>
+            </tr>
+        </table>
+        {{end}}
+    </div>
 </body>
 </html>
