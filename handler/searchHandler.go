@@ -2,7 +2,6 @@
 package handler
 
 import (
-	"fmt"
 	"gp/getters"
 	"html/template"
 	"net/http"
