@@ -13,6 +13,7 @@ func main() {
 	http.Handle("/static/", http.StripPrefix("/static/", staticHandler))
 	// Configuration du serveur HTTP
 	http.HandleFunc("/", h.HomePageHandler)
+	http.HandleFunc("/search", h.SearchHandler)
 	artists, err := g.GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
 	if err != nil {
 		return
